@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">手柄鼠标</string>
+    <string name="accessibility_label">手柄鼠标 · 屏幕注入</string>
+    <string name="accessibility_desc">用于把蓝牙手柄的操作转换为屏幕上的鼠标光标、点击与上下滑动。仅在你开启鼠标模式时才会注入手势，不读取任何屏幕内容。</string>
+</resources>

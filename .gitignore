@@ -1,0 +1,13 @@
+.gradle/
+build/
+app/build/
+local.properties
+.idea/
+*.iml
+.DS_Store
+
+# 签名文件不入库
+keystore/
+keystore.properties
+*.jks
+*.keystore
