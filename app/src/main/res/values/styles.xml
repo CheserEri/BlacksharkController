@@ -1,43 +1,53 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="AppTheme" parent="android:Theme.Material.NoActionBar">
+    <style name="AppTheme" parent="android:Theme.Material.Light.NoActionBar">
         <item name="android:colorAccent">@color/accent</item>
+        <item name="android:colorControlActivated">@color/accent</item>
         <item name="android:colorPrimary">@color/bg</item>
         <item name="android:colorPrimaryDark">@color/bg</item>
         <item name="android:windowBackground">@color/bg</item>
         <item name="android:statusBarColor">@color/bg</item>
         <item name="android:navigationBarColor">@color/bg</item>
-        <item name="android:windowLightStatusBar">false</item>
         <item name="android:textColorPrimary">@color/text</item>
         <item name="android:textColorSecondary">@color/text_dim</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:alertDialogTheme">@style/AppDialog</item>
     </style>
 
-    <style name="CardTitle">
-        <item name="android:textColor">@color/text_dim</item>
-        <item name="android:textSize">12sp</item>
-        <item name="android:letterSpacing">0.08</item>
-    </style>
+    <!-- iOS Dynamic Type: Large Title 34/41 -->
+    <style name="LargeTitle"><item name="android:textColor">@color/text</item><item name="android:textSize">34sp</item><item name="android:textStyle">bold</item><item name="android:lineHeight">41sp</item></style>
+    <!-- 分组标题 Footnote 13 -->
+    <style name="CardTitle"><item name="android:textColor">@color/text_dim</item><item name="android:textSize">13sp</item><item name="android:paddingStart">16dp</item><item name="android:paddingEnd">16dp</item><item name="android:paddingBottom">7dp</item></style>
+    <style name="Footer" parent="CardTitle"><item name="android:paddingTop">7dp</item><item name="android:paddingBottom">0dp</item><item name="android:lineSpacingExtra">3sp</item></style>
+    <!-- Body 17 -->
+    <style name="RowTitle"><item name="android:textColor">@color/text</item><item name="android:textSize">17sp</item></style>
+    <style name="RowValue"><item name="android:textColor">@color/text_dim</item><item name="android:textSize">17sp</item></style>
+    <!-- Subhead 15 -->
+    <style name="RowSub"><item name="android:textColor">@color/text_dim</item><item name="android:textSize">15sp</item></style>
+    <style name="Row"><item name="android:minHeight">52dp</item><item name="android:paddingStart">16dp</item><item name="android:paddingEnd">16dp</item><item name="android:paddingTop">8dp</item><item name="android:paddingBottom">8dp</item><item name="android:gravity">center_vertical</item><item name="android:orientation">horizontal</item></style>
+    <style name="Group"><item name="android:background">@drawable/bg_card</item><item name="android:orientation">vertical</item><item name="android:showDividers">middle</item><item name="android:divider">@drawable/divider_inset</item></style>
+    <style name="ActionButton" parent="android:Widget.Material.Button.Borderless"><item name="android:background">@drawable/bg_btn_ghost</item><item name="android:textColor">@color/accent</item><item name="android:textSize">15sp</item><item name="android:textStyle">bold</item><item name="android:textAllCaps">false</item><item name="android:minWidth">64dp</item><item name="android:minHeight">36dp</item><item name="android:paddingStart">16dp</item><item name="android:paddingEnd">16dp</item><item name="android:stateListAnimator">@null</item></style>
+    <style name="IOSSwitch"><item name="android:thumb">@drawable/switch_thumb</item><item name="android:track">@drawable/switch_track</item><item name="android:switchMinWidth">51dp</item><item name="android:showText">false</item><item name="android:background">@null</item><item name="android:minHeight">44dp</item></style>
+    <style name="IOSSlider"><item name="android:progressDrawable">@drawable/slider_track</item><item name="android:thumb">@drawable/slider_thumb</item><item name="android:splitTrack">false</item><item name="android:minHeight">4dp</item><item name="android:maxHeight">4dp</item><item name="android:paddingTop">14dp</item><item name="android:paddingBottom">14dp</item><item name="android:paddingStart">14dp</item><item name="android:paddingEnd">14dp</item><item name="android:background">@null</item></style>
 
-    <style name="RowTitle">
+    <style name="AppDialog" parent="android:Theme.Material.Light.Dialog.Alert">
+        <item name="android:windowBackground">@drawable/bg_dialog</item>
+        <item name="android:colorAccent">@color/accent</item>
+        <item name="android:textColorPrimary">@color/text</item>
+        <item name="android:textColorSecondary">@color/text_dim</item>
+        <item name="android:buttonBarButtonStyle">@style/DialogButton</item>
+        <item name="android:windowTitleStyle">@style/DialogTitle</item>
+    </style>
+    <style name="DialogTitle" parent="android:TextAppearance.Material.DialogWindowTitle">
+        <item name="android:textSize">17sp</item>
+        <item name="android:textStyle">bold</item>
         <item name="android:textColor">@color/text</item>
-        <item name="android:textSize">15sp</item>
     </style>
-
-    <style name="RowSub">
-        <item name="android:textColor">@color/text_dim</item>
-        <item name="android:textSize">12sp</item>
-    </style>
-
-    <style name="ActionButton" parent="android:Widget.Material.Button">
-        <item name="android:background">@drawable/bg_btn_ghost</item>
+    <style name="DialogButton" parent="android:Widget.Material.Button.Borderless">
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textSize">17sp</item>
         <item name="android:textColor">@color/accent</item>
-        <item name="android:textSize">13sp</item>
-        <item name="android:minWidth">0dp</item>
-        <item name="android:minHeight">0dp</item>
-        <item name="android:paddingLeft">14dp</item>
-        <item name="android:paddingRight">14dp</item>
-        <item name="android:paddingTop">8dp</item>
-        <item name="android:paddingBottom">8dp</item>
-        <item name="android:stateListAnimator">@null</item>
+        <item name="android:minHeight">44dp</item>
     </style>
 </resources>

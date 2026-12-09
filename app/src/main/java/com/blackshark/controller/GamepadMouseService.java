@@ -59,8 +59,9 @@ public class GamepadMouseService extends Service {
 
         Notification.Builder builder = new Notification.Builder(this, CHANNEL_ID)
                 .setSmallIcon(R.drawable.ic_stat)
-                .setContentTitle("手柄鼠标模式已开启")
-                .setContentText("摇杆移动光标 · 面键点击/滑动 · LB 回桌面 · LT 返回")
+                .setContentTitle("鼠标模式已开启")
+                .setContentText("用摇杆移动光标，按 LB 回到主屏幕。")
+                .setColor(getColor(R.color.accent))
                 .setOngoing(true)
                 .setShowWhen(false)
                 .addAction(new Notification.Action.Builder(null, "关闭", stopPending).build());
@@ -77,7 +78,7 @@ public class GamepadMouseService extends Service {
         NotificationManager nm = (NotificationManager) getSystemService(NOTIFICATION_SERVICE);
         NotificationChannel channel = new NotificationChannel(
                 CHANNEL_ID, "手柄鼠标", NotificationManager.IMPORTANCE_LOW);
-        channel.setDescription("手柄鼠标模式运行状态");
+        channel.setDescription("显示鼠标模式是否正在运行");
         nm.createNotificationChannel(channel);
     }
 }

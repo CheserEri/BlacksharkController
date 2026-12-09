@@ -1,352 +1,106 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:background="@color/bg"
-    android:fillViewport="true"
-    android:scrollbars="none">
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@color/bg" android:clipToPadding="false" android:fillViewport="true"
+    android:fitsSystemWindows="true" android:scrollbars="none">
 
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:paddingLeft="16dp"
-        android:paddingTop="28dp"
-        android:paddingRight="16dp"
-        android:paddingBottom="32dp">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"
+        android:paddingStart="16dp" android:paddingTop="12dp" android:paddingEnd="16dp" android:paddingBottom="40dp">
 
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/app_name"
-            android:textColor="@color/text"
-            android:textSize="26sp"
-            android:textStyle="bold" />
+        <TextView style="@style/LargeTitle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="40dp" android:accessibilityHeading="true" android:text="@string/app_name" />
+        <TextView style="@style/RowSub" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:lineSpacingExtra="5sp" android:text="用摇杆移动光标，用按键点击、滑动和返回。" />
 
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="6dp"
-            android:lineSpacingExtra="3dp"
-            android:text="把手柄变成屏幕上的鼠标：摇杆移动光标，面键点击与上下滑动，肩键回桌面 / 返回。"
-            android:textColor="@color/text_dim"
-            android:textSize="13sp" />
-
-        <!-- 权限与状态 -->
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="20dp"
-            android:background="@drawable/bg_card"
-            android:orientation="vertical"
-            android:padding="16dp">
-
-            <TextView
-                style="@style/CardTitle"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="权限与状态" />
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="14dp"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
-
-                <LinearLayout
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:orientation="vertical">
-
-                    <TextView
-                        style="@style/RowTitle"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="无障碍服务" />
-
-                    <TextView
-                        android:id="@+id/tvAccessibility"
-                        style="@style/RowSub"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="3dp"
-                        android:text="未开启" />
+        <TextView style="@style/CardTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="28dp" android:text="状态" android:accessibilityHeading="true" />
+        <LinearLayout style="@style/Group" android:layout_width="match_parent" android:layout_height="wrap_content" android:divider="@drawable/divider_inset_icon">
+            <LinearLayout style="@style/Row" android:layout_width="match_parent" android:layout_height="wrap_content">
+                <ImageView android:layout_width="30dp" android:layout_height="30dp" android:src="@drawable/ic_tile_access" android:importantForAccessibility="no" />
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="14dp" android:orientation="vertical">
+                    <TextView style="@style/RowTitle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="无障碍服务" />
+                    <TextView android:id="@+id/tvAccessibility" style="@style/RowSub" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="未开启" />
                 </LinearLayout>
-
-                <Button
-                    android:id="@+id/btnAccessibility"
-                    style="@style/ActionButton"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="去开启" />
+                <Button android:id="@+id/btnAccessibility" style="@style/ActionButton" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="开启" />
             </LinearLayout>
-
-            <TextView
-                android:id="@+id/tvGamepad"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="14dp"
-                android:text="手柄：检测中…"
-                android:textColor="@color/text_dim"
-                android:textSize="12sp" />
+            <LinearLayout style="@style/Row" android:layout_width="match_parent" android:layout_height="wrap_content">
+                <ImageView android:layout_width="30dp" android:layout_height="30dp" android:src="@drawable/ic_tile_mouse" android:importantForAccessibility="no" />
+                <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="14dp" android:orientation="vertical">
+                    <TextView style="@style/RowTitle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="鼠标模式" android:labelFor="@+id/swMode" />
+                    <TextView android:id="@+id/tvModeHint" style="@style/RowSub" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="已关闭" />
+                </LinearLayout>
+                <Switch android:id="@+id/swMode" style="@style/IOSSwitch" android:layout_width="wrap_content" android:layout_height="wrap_content" android:contentDescription="鼠标模式" />
+            </LinearLayout>
+            <LinearLayout style="@style/Row" android:layout_width="match_parent" android:layout_height="wrap_content">
+                <ImageView android:layout_width="30dp" android:layout_height="30dp" android:src="@drawable/ic_tile_pad" android:importantForAccessibility="no" />
+                <TextView style="@style/RowTitle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="14dp" android:text="手柄" />
+                <TextView android:id="@+id/tvGamepad" style="@style/RowValue" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="12dp" android:ellipsize="end" android:gravity="end" android:maxLines="2" android:text="正在检测…" />
+            </LinearLayout>
         </LinearLayout>
 
-        <!-- 鼠标模式 -->
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="14dp"
-            android:background="@drawable/bg_card"
-            android:gravity="center_vertical"
-            android:orientation="horizontal"
-            android:padding="16dp">
+        <TextView style="@style/Footer" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="开启鼠标模式后可以离开本应用，手柄在任何界面都能控制屏幕。" />
 
-            <LinearLayout
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:orientation="vertical">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="鼠标模式"
-                    android:textColor="@color/text"
-                    android:textSize="17sp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:id="@+id/tvModeHint"
-                    style="@style/RowSub"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="4dp"
-                    android:text="关闭状态" />
+        <TextView style="@style/CardTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="28dp" android:text="光标与滑动" android:accessibilityHeading="true" />
+        <LinearLayout style="@style/Group" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingTop="11dp" android:paddingBottom="4dp">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:paddingStart="16dp" android:paddingEnd="16dp">
+                    <TextView style="@style/RowTitle" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="光标速度" android:labelFor="@+id/sbSensitivity" />
+                    <TextView android:id="@+id/tvSensitivity" style="@style/RowValue" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+                </LinearLayout>
+                <SeekBar android:id="@+id/sbSensitivity" style="@style/IOSSlider" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginStart="2dp" android:layout_marginEnd="2dp" android:max="19" android:contentDescription="光标速度" />
             </LinearLayout>
-
-            <Switch
-                android:id="@+id/swMode"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content" />
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingTop="11dp" android:paddingBottom="4dp">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:paddingStart="16dp" android:paddingEnd="16dp">
+                    <TextView style="@style/RowTitle" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="滑动距离" android:labelFor="@+id/sbScroll" />
+                    <TextView android:id="@+id/tvScroll" style="@style/RowValue" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+                </LinearLayout>
+                <SeekBar android:id="@+id/sbScroll" style="@style/IOSSlider" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginStart="2dp" android:layout_marginEnd="2dp" android:max="24" android:contentDescription="滑动距离" />
+            </LinearLayout>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingTop="11dp" android:paddingBottom="4dp">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:paddingStart="16dp" android:paddingEnd="16dp">
+                    <TextView style="@style/RowTitle" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="连按间隔" android:labelFor="@+id/sbRepeat" />
+                    <TextView android:id="@+id/tvRepeat" style="@style/RowValue" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+                </LinearLayout>
+                <SeekBar android:id="@+id/sbRepeat" style="@style/IOSSlider" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginStart="2dp" android:layout_marginEnd="2dp" android:max="14" android:contentDescription="连按间隔" />
+            </LinearLayout>
         </LinearLayout>
 
-        <!-- 参数 -->
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="14dp"
-            android:background="@drawable/bg_card"
-            android:orientation="vertical"
-            android:padding="16dp">
+        <TextView style="@style/Footer" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="按住 X、B、Y 或 A 超过 0.25 秒会连续触发。" />
 
-            <TextView
-                style="@style/CardTitle"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="摇杆与滑动参数" />
+        <TextView style="@style/CardTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="28dp" android:text="组合键启动应用" android:accessibilityHeading="true" />
+        <LinearLayout android:id="@+id/comboContainer" style="@style/Group" android:layout_width="match_parent" android:layout_height="wrap_content" android:divider="@drawable/divider_inset_icon" />
 
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                android:orientation="horizontal">
+        <TextView style="@style/Footer" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="在 0.25 秒内同时按下两个键，即可打开绑定的应用。" />
 
-                <TextView
-                    style="@style/RowTitle"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:text="光标灵敏度" />
-
-                <TextView
-                    android:id="@+id/tvSensitivity"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:textColor="@color/accent"
-                    android:textSize="13sp" />
+        <TextView style="@style/CardTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="28dp" android:text="按键说明" android:accessibilityHeading="true" />
+        <LinearLayout style="@style/Group" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <LinearLayout style="@style/Row" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="44dp" android:focusable="true" android:contentDescription="摇杆，移动光标">
+                <TextView style="@style/RowTitle" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="摇杆" android:importantForAccessibility="no" />
+                <TextView style="@style/RowValue" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="移动光标" android:importantForAccessibility="no" />
             </LinearLayout>
-
-            <SeekBar
-                android:id="@+id/sbSensitivity"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="6dp"
-                android:max="19"
-                android:paddingLeft="0dp"
-                android:paddingRight="0dp" />
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
-                android:orientation="horizontal">
-
-                <TextView
-                    style="@style/RowTitle"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:text="滑动距离" />
-
-                <TextView
-                    android:id="@+id/tvScroll"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:textColor="@color/accent"
-                    android:textSize="13sp" />
+            <LinearLayout style="@style/Row" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="44dp" android:focusable="true" android:contentDescription="X，单击">
+                <TextView style="@style/RowTitle" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="X" android:importantForAccessibility="no" />
+                <TextView style="@style/RowValue" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="单击" android:importantForAccessibility="no" />
             </LinearLayout>
-
-            <SeekBar
-                android:id="@+id/sbScroll"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="6dp"
-                android:max="24"
-                android:paddingLeft="0dp"
-                android:paddingRight="0dp" />
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
-                android:orientation="horizontal">
-
-                <TextView
-                    style="@style/RowTitle"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:text="长按连发间隔" />
-
-                <TextView
-                    android:id="@+id/tvRepeat"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:textColor="@color/accent"
-                    android:textSize="13sp" />
+            <LinearLayout style="@style/Row" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="44dp" android:focusable="true" android:contentDescription="B，长按">
+                <TextView style="@style/RowTitle" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="B" android:importantForAccessibility="no" />
+                <TextView style="@style/RowValue" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="长按" android:importantForAccessibility="no" />
             </LinearLayout>
-
-            <SeekBar
-                android:id="@+id/sbRepeat"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="6dp"
-                android:max="14"
-                android:paddingLeft="0dp"
-                android:paddingRight="0dp" />
+            <LinearLayout style="@style/Row" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="44dp" android:focusable="true" android:contentDescription="Y，向上滑动">
+                <TextView style="@style/RowTitle" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Y" android:importantForAccessibility="no" />
+                <TextView style="@style/RowValue" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="向上滑动" android:importantForAccessibility="no" />
+            </LinearLayout>
+            <LinearLayout style="@style/Row" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="44dp" android:focusable="true" android:contentDescription="A，向下滑动">
+                <TextView style="@style/RowTitle" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="A" android:importantForAccessibility="no" />
+                <TextView style="@style/RowValue" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="向下滑动" android:importantForAccessibility="no" />
+            </LinearLayout>
+            <LinearLayout style="@style/Row" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="44dp" android:focusable="true" android:contentDescription="LB / L2，回到主屏幕">
+                <TextView style="@style/RowTitle" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="LB / L2" android:importantForAccessibility="no" />
+                <TextView style="@style/RowValue" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="回到主屏幕" android:importantForAccessibility="no" />
+            </LinearLayout>
+            <LinearLayout style="@style/Row" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="44dp" android:focusable="true" android:contentDescription="LT / L1，返回">
+                <TextView style="@style/RowTitle" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="LT / L1" android:importantForAccessibility="no" />
+                <TextView style="@style/RowValue" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="返回" android:importantForAccessibility="no" />
+            </LinearLayout>
         </LinearLayout>
 
-        <!-- 组合键启动应用 -->
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="14dp"
-            android:background="@drawable/bg_card"
-            android:orientation="vertical"
-            android:padding="16dp">
-
-            <TextView
-                style="@style/CardTitle"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="组合键启动应用" />
-
-            <TextView
-                style="@style/RowSub"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="6dp"
-                android:text="同时按下面两个键（0.25 秒内）即可打开绑定的应用" />
-
-            <LinearLayout
-                android:id="@+id/comboContainer"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:orientation="vertical" />
-        </LinearLayout>
-
-        <!-- 按键功能 -->
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="14dp"
-            android:background="@drawable/bg_card"
-            android:orientation="vertical"
-            android:padding="16dp">
-
-            <TextView
-                style="@style/CardTitle"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="按键功能" />
-
-            <TextView
-                style="@style/RowTitle"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="14dp"
-                android:text="摇杆" />
-
-            <TextView
-                style="@style/RowSub"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="2dp"
-                android:text="移动屏幕光标" />
-
-            <TextView
-                style="@style/RowTitle"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:text="X · 左键单击" />
-
-            <TextView
-                style="@style/RowTitle"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:text="B · 长按（右键菜单）" />
-
-            <TextView
-                style="@style/RowTitle"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:text="Y · 向上滑动" />
-
-            <TextView
-                style="@style/RowTitle"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:text="A · 向下滑动" />
-
-            <TextView
-                style="@style/RowTitle"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:text="LB / L2 · 返回桌面" />
-
-            <TextView
-                style="@style/RowTitle"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:text="LT / L1 · 返回（右边缘左滑）" />
-        </LinearLayout>
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:lineSpacingExtra="3dp"
-            android:text="提示：按住 X / B / Y / A 可连续触发；光标始终停留在屏幕内，切换应用后仍可继续操作。"
-            android:textColor="@color/text_dim"
-            android:textSize="12sp" />
+        <TextView style="@style/Footer" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="光标始终停留在屏幕内，切换应用后仍可继续操作。" />
     </LinearLayout>
 </ScrollView>

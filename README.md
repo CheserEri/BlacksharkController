@@ -21,6 +21,21 @@
 - 组合键需在 0.25 秒内同时按下两个面键；
 - 面键为松手触发，按住超过 0.25 秒开始连发。
 
+## 界面
+
+配置界面参照 Apple《人机界面指南》（HIG）的 iOS 设置风格设计：
+
+- **分组列表**：分为「状态」「光标与滑动」「组合键启动应用」「按键说明」四组，每组上方有分组标题，下方有说明文字；
+- **浅色 / 深色模式**：跟随系统自动切换，使用 iOS 系统色（主色 systemBlue，开关打开时为 systemGreen，破坏性操作为 systemRed）；
+- **字号层级**：大标题 34sp、正文 17sp、副标题 15sp、分组标题 13sp；
+- **控件**：iOS 样式的开关（51×31dp）和滑块，每行至少 44dp 高，点按时有高亮反馈；
+- **弹窗**：圆角卡片样式，按钮文字不大写，「移除」为红色；
+- **启动图标**：蓝色渐变底 + 白色手柄的自适应图标，支持 Android 13+ 主题图标；
+- **光标**：iPadOS 风格的半透明圆形指针；
+- **无障碍**：所有控件都有读屏标签，分组标题标记为标题。
+
+> 截图待补充：可在 `docs/screenshots/` 下放置 `light.png`、`dark.png`，并在此处引用。
+
 ## 环境要求
 
 - Android 14（API 34）及以上：摇杆模拟量通过无障碍 `onMotionEvent` 获取，低版本只能使用按键；
@@ -76,7 +91,7 @@ app/src/main/java/com/blackshark/controller/
 ├── MainActivity.java              # 配置界面
 ├── CursorAccessibilityService.java# 手柄输入 + 光标 + 手势注入
 ├── GamepadMouseService.java       # 前台服务（常驻通知）
-├── CursorView.java                # 光标绘制
+├── CursorView.java                # 光标绘制（iPadOS 风格指针）
 ├── Combos.java                    # 组合键定义
 ├── Prefs.java                     # 配置存储
 └── Log.java                       # 限频调试日志

@@ -94,18 +94,18 @@ public class MainActivity extends Activity {
     private void refreshStatus() {
         boolean accessibility = isAccessibilityEnabled();
 
-        tvAccessibility.setText(accessibility ? "已开启" : "未开启，手柄将无法操作屏幕");
-        tvAccessibility.setTextColor(getColor(accessibility ? R.color.accent : R.color.danger));
-        btnAccessibility.setText(accessibility ? "已开启" : "去开启");
+        tvAccessibility.setText(accessibility ? "已开启" : "未开启，手柄无法控制屏幕");
+        tvAccessibility.setTextColor(getColor(accessibility ? R.color.text_dim : R.color.danger));
+        btnAccessibility.setVisibility(accessibility ? View.GONE : View.VISIBLE);
 
-        tvGamepad.setText("手柄：" + describeGamepads());
+        tvGamepad.setText(describeGamepads());
 
         boolean running = Prefs.mouseEnabled(this);
         if (swMode.isChecked() != running) {
             swMode.setChecked(running);
         }
-        tvModeHint.setText(running ? "运行中：手柄正在控制屏幕" : "关闭状态");
-        tvModeHint.setTextColor(getColor(running ? R.color.accent : R.color.text_dim));
+        tvModeHint.setText(running ? "运行中" : "已关闭");
+        tvModeHint.setTextColor(getColor(R.color.text_dim));
     }
 
     private String describeGamepads() {
@@ -127,7 +127,7 @@ public class MainActivity extends Activity {
                 }
             }
         }
-        return sb.length() == 0 ? "未检测到（请先通过蓝牙连接）" : sb.toString();
+        return sb.length() == 0 ? "未连接" : sb.toString();
     }
 
     private boolean isAccessibilityEnabled() {
@@ -158,7 +158,7 @@ public class MainActivity extends Activity {
     private void openAccessibilitySettings() {
         try {
             startActivity(new Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS));
-            Toast.makeText(this, "请在列表中找到「手柄鼠标」并开启", Toast.LENGTH_LONG).show();
+            Toast.makeText(this, "在列表中找到“手柄鼠标”并开启", Toast.LENGTH_LONG).show();
         } catch (Exception e) {
             Toast.makeText(this, "无法打开无障碍设置", Toast.LENGTH_SHORT).show();
         }
@@ -167,13 +167,13 @@ public class MainActivity extends Activity {
     private void startMouseMode() {
         if (!isAccessibilityEnabled()) {
             swMode.setChecked(false);
-            Toast.makeText(this, "请先开启无障碍服务", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, "需要先开启无障碍服务", Toast.LENGTH_SHORT).show();
             openAccessibilitySettings();
             return;
         }
         startForegroundService(new Intent(this, GamepadMouseService.class));
         Prefs.setMouseEnabled(this, true);
-        Toast.makeText(this, "鼠标模式已开启，可退出本应用使用手柄", Toast.LENGTH_SHORT).show();
+        Toast.makeText(this, "鼠标模式已开启", Toast.LENGTH_SHORT).show();
         refreshStatus();
     }
 
@@ -224,7 +224,7 @@ public class MainActivity extends Activity {
     }
 
     private void updateSensitivityLabel(int value) {
-        tvSensitivity.setText(value + " 档 · " + (value * 100) + " px/s");
+        tvSensitivity.setText(value + " 档");
     }
 
     private void updateScrollLabel(int value) {
@@ -245,12 +245,8 @@ public class MainActivity extends Activity {
 
             View row = inflater.inflate(R.layout.row_combo, comboContainer, false);
             ((TextView) row.findViewById(R.id.tvComboTitle)).setText(title);
-            if (comboContainer.getChildCount() > 0) {
-                LinearLayout.LayoutParams lp = (LinearLayout.LayoutParams) row.getLayoutParams();
-                lp.topMargin = dp(8);
-                row.setLayoutParams(lp);
-            }
             row.setOnClickListener(v -> pickApp(id, title));
+            row.setContentDescription(title);
             comboContainer.addView(row);
         }
         refreshCombos();
@@ -268,7 +264,7 @@ public class MainActivity extends Activity {
             String pkg = Prefs.comboPackage(this, id);
             String label = Prefs.comboLabel(this, id);
             if (pkg == null || pkg.isEmpty()) {
-                sub.setText("未绑定 · 点击选择应用");
+                sub.setText("未设置");
                 icon.setAlpha(0.35f);
                 icon.setImageResource(android.R.drawable.sym_def_app_icon);
             } else {
@@ -286,23 +282,25 @@ public class MainActivity extends Activity {
 
     private void pickApp(String comboId, String comboTitle) {
         if (!appsLoaded || appList.isEmpty()) {
-            Toast.makeText(this, "应用列表加载中，请稍后再试", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, "正在载入应用列表…", Toast.LENGTH_SHORT).show();
             return;
         }
-        new AlertDialog.Builder(this)
+        AlertDialog dialog = new AlertDialog.Builder(this)
                 .setTitle(comboTitle)
-                .setAdapter(new AppAdapter(), (dialog, position) -> {
+                .setAdapter(new AppAdapter(), (d, position) -> {
                     AppInfo app = appList.get(position);
                     Prefs.setCombo(this, comboId, app.packageName, app.label);
                     refreshCombos();
-                    Toast.makeText(this, comboTitle + " → " + app.label, Toast.LENGTH_SHORT).show();
+                    Toast.makeText(this, "已设置为“" + app.label + "”", Toast.LENGTH_SHORT).show();
                 })
-                .setNeutralButton("清除绑定", (dialog, which) -> {
+                .setNeutralButton("移除", (d, which) -> {
                     Prefs.setCombo(this, comboId, "", "");
                     refreshCombos();
                 })
                 .setNegativeButton("取消", null)
                 .show();
+        // 破坏性操作用红色（HIG：Buttons › Role）
+        dialog.getButton(AlertDialog.BUTTON_NEUTRAL).setTextColor(getColor(R.color.danger));
     }
 
     private void loadAppsAsync() {

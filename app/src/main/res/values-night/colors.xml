@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg">#000000</color>
+    <color name="card">#1C1C1E</color>
+    <color name="pressed">#2C2C2E</color>
+    <color name="text">#FFFFFF</color>
+    <color name="text_dim">#99EBEBF5</color>
+    <color name="separator">#99545458</color>
+    <color name="accent">#0A84FF</color>
+    <color name="accent_dim">#330A84FF</color>
+    <color name="positive">#30D158</color>
+    <color name="danger">#FF453A</color>
+    <color name="fill">#5C787880</color>
+    <color name="icon_bg_blue">#0A84FF</color>
+    <color name="icon_bg_green">#30D158</color>
+    <color name="icon_bg_orange">#FF9F0A</color>
+    <color name="icon_bg_purple">#BF5AF2</color>
+</resources>
